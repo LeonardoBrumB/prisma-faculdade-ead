@@ -1,5 +1,7 @@
 # Prisma Faculdade de Design EAD
 
+ version: [prisma-design-academy](https://github.com/LeonardoBrumB/prisma-design-academy) (live: https://prisma-design-academy.vercel.app)
+
 Site institucional com portal de ensino a distância para uma faculdade de design fictícia. Projeto de portfólio (conceito, sem cliente real).
 
 **Ao vivo:** https://prisma-faculdade.vercel.app
