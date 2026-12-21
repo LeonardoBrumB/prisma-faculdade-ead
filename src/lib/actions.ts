@@ -15,7 +15,7 @@ const hasMarkup = (t: string) => /<\s*\/?\s*[a-z!?]|javascript\s*:|data\s*:\s*te
 const MARKUP = { error: "Esse texto tem caracteres não permitidos (como < ou >). Escreva só texto simples." };
 
 // Demonstracao publica: so aceitamos videos do YouTube ou o video de exemplo.
-const VIDEO_HOSTS = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com", "commondatastorage.googleapis.com"];
+const VIDEO_HOSTS = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com", "commondatastorage.googleapis.com", "interactive-examples.mdn.mozilla.net"];
 const validVideo = (u: string) => { try { const x = new URL(u); return x.protocol === "https:" && VIDEO_HOSTS.includes(x.hostname); } catch { return false; } };
 const hasLink = (t: string) => /https?:\/\/|www\.|\.(com|net|org|br|io|xyz|ru)\b/i.test(t);
 const FULL = { error: "A demonstração atingiu o limite de itens. Ela é reiniciada todos os dias." };

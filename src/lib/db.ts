@@ -49,7 +49,14 @@ async function init(): Promise<Client> {
   await client.execute("PRAGMA foreign_keys = ON");
   await client.batch(SCHEMA, "write");
   const n = Number((await client.execute("SELECT COUNT(*) c FROM users")).rows[0].c);
-  if (n === 0) await seed(client);
+  if (n === 0) {
+    try { await seed(client); } catch (e) {
+      const again = Number((await client.execute("SELECT COUNT(*) c FROM users")).rows[0].c);
+      if (again === 0) throw e;
+    }
+  }
+  // o host antigo do video de exemplo parou de servir: migra as aulas de demonstracao
+  await client.execute({ sql: "UPDATE lessons SET video_url=? WHERE video_url LIKE '%commondatastorage%'", args: [VIDEO] });
   return client;
 }
 const ready = () => (g.__ready ??= init());
@@ -85,7 +92,7 @@ export async function resetDemo() {
   await seed(c);
 }
 
-const VIDEO = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+const VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
 
 async function seed(c: Client) {
   const pw = hashPassword("demo1234");

@@ -7,7 +7,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "media-src 'self' https://commondatastorage.googleapis.com",
+  "media-src 'self' https://commondatastorage.googleapis.com https://interactive-examples.mdn.mozilla.net",
   "frame-src https://www.youtube-nocookie.com",
   "connect-src 'self'",
   "object-src 'none'",
